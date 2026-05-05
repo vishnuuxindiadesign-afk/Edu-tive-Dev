@@ -1,0 +1,70 @@
+<header class="header">
+  <!-- Logo -->
+  <div class="header__logo">
+    <svg width="89" height="20" viewBox="0 0 89 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="16" font-family="Poppins, sans-serif" font-weight="700" font-size="16" fill="#089a9b">edu</text>
+      <text x="32" y="16" font-family="Poppins, sans-serif" font-weight="700" font-size="16" fill="#283965">tive</text>
+    </svg>
+  </div>
+
+  <!-- Divider -->
+  <div class="header__divider"></div>
+
+  <!-- Institution Info -->
+  <div class="header__institution">
+    <div class="header__institution-avatar">
+      <svg width="33" height="33" viewBox="0 0 33 33" fill="none">
+        <circle cx="16.5" cy="16.5" r="16.5" fill="#E8F4F4"/>
+        <text x="16.5" y="21" font-family="Poppins, sans-serif" font-weight="600" font-size="11" fill="#089a9b" text-anchor="middle">RJR</text>
+      </svg>
+    </div>
+    <div class="header__institution-info">
+      <span class="header__institution-name">{{ institutionName }}</span>
+      <span class="header__institution-location">{{ institutionLocation }}</span>
+    </div>
+  </div>
+
+  <!-- Spacer -->
+  <div class="header__spacer"></div>
+
+  <!-- Action Icons -->
+  <div class="header__actions">
+    <!-- Bell notification -->
+    <div class="header__icon-btn">
+      <svg width="18" height="20" viewBox="0 0 18 20" fill="none">
+        <path d="M9 20c1.1 0 2-.9 2-2H7c0 1.1.9 2 2 2zm6-6V9c0-3.07-1.64-5.64-4.5-6.32V2C10.5 1.17 9.83.5 9 .5S7.5 1.17 7.5 2v.68C4.63 3.36 3 5.92 3 9v5l-2 2v1h16v-1l-2-2z" fill="#82869D"/>
+      </svg>
+      <span class="header__badge header__badge--orange">{{ notificationCount }}</span>
+    </div>
+
+    <!-- Envelope -->
+    <div class="header__icon-btn">
+      <svg width="19" height="14" viewBox="0 0 19 14" fill="none">
+        <path d="M17 0H2C.9 0 0 .9 0 2v10c0 1.1.9 2 2 2h15c1.1 0 2-.9 2-2V2c0-1.1-.9-2-2-2zm0 4l-7.5 4.69L2 4V2l7.5 4.69L17 2v2z" fill="#82869D"/>
+      </svg>
+      <span class="header__badge header__badge--orange">{{ messageCount }}</span>
+    </div>
+
+    <!-- Expand -->
+    <div class="header__icon-btn">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <path d="M1 1h6V3H3v4H1V1zm10 0h6v6h-2V3h-4V1zM1 11h2v4h4v2H1v-6zm14 4h-4v2h6v-6h-2v4z" fill="#82869D"/>
+      </svg>
+    </div>
+
+    <!-- User profile -->
+    <div class="header__user">
+      <div class="header__user-avatar">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+          <circle cx="17" cy="17" r="17" fill="#E8EAF6"/>
+          <circle cx="17" cy="14" r="5" fill="#9FA8DA"/>
+          <path d="M4 28c0-5.52 5.82-10 13-10s13 4.48 13 10" fill="#9FA8DA"/>
+        </svg>
+      </div>
+      <span class="header__user-name">{{ userName }}</span>
+      <svg width="10" height="6" viewBox="0 0 10 6" fill="none" style="margin-left: 4px;">
+        <path d="M1 1l4 4 4-4" stroke="#727E98" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</header>

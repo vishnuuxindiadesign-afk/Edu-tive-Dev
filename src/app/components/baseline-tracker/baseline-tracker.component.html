@@ -1,0 +1,182 @@
+<div class="tracker">
+
+  <!-- Breadcrumb -->
+  <div class="tracker__breadcrumb">
+    <svg width="9" height="9" viewBox="0 0 9 9" fill="none" style="margin-right:4px;">
+      <rect width="4" height="4" rx="0.5" fill="#727E98"/>
+      <rect x="5" width="4" height="4" rx="0.5" fill="#727E98"/>
+      <rect y="5" width="4" height="4" rx="0.5" fill="#727E98"/>
+      <rect x="5" y="5" width="4" height="4" rx="0.5" fill="#727E98"/>
+    </svg>
+    <span class="tracker__breadcrumb-link">Dashboard</span>
+    <span class="tracker__breadcrumb-sep">&nbsp;/&nbsp;</span>
+    <span class="tracker__breadcrumb-current">Baseline Tracker</span>
+  </div>
+
+  <!-- Card -->
+  <div class="tracker__card">
+
+    <!-- Card Header: Year tabs + Search -->
+    <div class="tracker__card-header">
+      <div class="tracker__year-tabs">
+        <button
+          *ngFor="let year of years"
+          class="tracker__year-tab"
+          [class.tracker__year-tab--active]="activeYear === year"
+          (click)="setYear(year)">
+          {{ year }}
+        </button>
+      </div>
+      <div class="tracker__header-actions">
+        <div class="tracker__search-wrap">
+          <input
+            class="tracker__search"
+            type="text"
+            placeholder="Search"
+            [(ngModel)]="searchQuery" />
+          <svg class="tracker__search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <circle cx="6" cy="6" r="5" stroke="#727E98" stroke-width="1.5"/>
+            <path d="M10.5 10.5L13 13" stroke="#727E98" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <button class="tracker__add-btn" title="Add new entry" (click)="goToMarkEntry()">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1v12M1 7h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="tracker__filters">
+      <div class="tracker__filter-group">
+        <label class="tracker__filter-label">Segment</label>
+        <app-combobox
+          [options]="segments"
+          [(ngModel)]="selectedSegment"
+          (valueChange)="hasApplied = false">
+        </app-combobox>
+      </div>
+
+      <div class="tracker__filter-group">
+        <label class="tracker__filter-label">Streams</label>
+        <app-combobox
+          [options]="streams"
+          [(ngModel)]="selectedStream"
+          (valueChange)="hasApplied = false">
+        </app-combobox>
+      </div>
+
+      <div class="tracker__filter-group">
+        <label class="tracker__filter-label">Class</label>
+        <app-combobox
+          [options]="classes"
+          [(ngModel)]="selectedClass"
+          (valueChange)="hasApplied = false">
+        </app-combobox>
+      </div>
+
+      <div class="tracker__filter-group">
+        <label class="tracker__filter-label">Section</label>
+        <app-combobox
+          [options]="sections"
+          [(ngModel)]="selectedSection"
+          (valueChange)="hasApplied = false">
+        </app-combobox>
+      </div>
+
+      <div class="tracker__filter-group tracker__filter-group--apply">
+        <button class="tracker__apply-btn" (click)="applyFilters()">Apply</button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div *ngIf="!hasApplied" class="tracker__placeholder">
+      Select filters and click <strong>Apply</strong> to view records.
+    </div>
+    <div *ngIf="hasApplied" class="tracker__table-wrap">
+      <table class="tracker__table">
+        <thead>
+          <tr class="tracker__thead-row">
+            <th class="tracker__th">Segment</th>
+            <th class="tracker__th">Class</th>
+            <th class="tracker__th">Section</th>
+            <th class="tracker__th">Subjects</th>
+            <th class="tracker__th">Students</th>
+            <th class="tracker__th tracker__th--action">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of pagedData; let i = index"
+              class="tracker__row"
+              [class.tracker__row--alt]="i % 2 === 0">
+            <td class="tracker__td">{{ row.segment }}</td>
+            <td class="tracker__td">{{ row.classLevel }}</td>
+            <td class="tracker__td">{{ row.section }}</td>
+            <td class="tracker__td">{{ row.subject }}</td>
+            <td class="tracker__td">{{ row.students }}</td>
+            <td class="tracker__td tracker__td--action">
+              <button class="tracker__action-btn tracker__action-btn--edit" title="Edit" (click)="goToEdit()">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M11.5 2.5a1.414 1.414 0 012 2L5 13H3v-2L11.5 2.5z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="tracker__action-btn tracker__action-btn--view" title="View" (click)="goToView()">
+                <svg width="16" height="13" viewBox="0 0 16 13" fill="none">
+                  <path d="M8 1C4 1 1 6.5 1 6.5S4 12 8 12s7-5.5 7-5.5S12 1 8 1z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="8" cy="6.5" r="2" stroke="currentColor" stroke-width="1.3"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+
+          <!-- Empty state -->
+          <tr *ngIf="pagedData.length === 0">
+            <td colspan="6" class="tracker__empty">No records found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div *ngIf="hasApplied" class="tracker__pagination">
+      <div class="tracker__pagination-info">
+        Showing
+        <strong>{{ showingFrom }}</strong>
+        to
+        <strong>{{ showingTo }}</strong>
+        of
+        <strong>{{ filteredData.length }}</strong>
+      </div>
+      <div class="tracker__pagination-controls">
+        <!-- Prev -->
+        <button class="tracker__page-btn tracker__page-btn--icon"
+                [disabled]="currentPage === 1"
+                (click)="goToPage(currentPage - 1)">
+          <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+            <path d="M7 1.5L1.5 6.5 7 11.5" stroke="#5E6278" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- Page numbers -->
+        <button
+          *ngFor="let p of pageNumbers"
+          class="tracker__page-btn"
+          [class.tracker__page-btn--active]="p === currentPage"
+          (click)="goToPage(p)">
+          {{ p }}
+        </button>
+
+        <!-- Next -->
+        <button class="tracker__page-btn tracker__page-btn--icon"
+                [disabled]="currentPage === totalPages"
+                (click)="goToPage(currentPage + 1)">
+          <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+            <path d="M1 1.5L6.5 6.5 1 11.5" stroke="#5E6278" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+</div>

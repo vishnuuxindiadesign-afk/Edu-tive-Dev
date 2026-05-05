@@ -1,0 +1,151 @@
+<div class="edit">
+
+  <!-- Breadcrumb -->
+  <div class="edit__breadcrumb">
+    <svg width="9" height="9" viewBox="0 0 9 9" fill="none" style="margin-right:4px;">
+      <rect width="4" height="4" rx="0.5" fill="#727E98"/>
+      <rect x="5" width="4" height="4" rx="0.5" fill="#727E98"/>
+      <rect y="5" width="4" height="4" rx="0.5" fill="#727E98"/>
+      <rect x="5" y="5" width="4" height="4" rx="0.5" fill="#727E98"/>
+    </svg>
+    <span class="edit__breadcrumb-link" (click)="onCancel()">Dashboard</span>
+    <span class="edit__breadcrumb-sep">&nbsp;/&nbsp;</span>
+    <span class="edit__breadcrumb-current">Baseline Tracker</span>
+  </div>
+
+  <!-- Card -->
+  <div class="edit__card">
+
+    <!-- Filters -->
+    <div class="edit__filters">
+      <div class="edit__filter-group">
+        <label class="edit__filter-label">Segment</label>
+        <app-combobox [options]="segments" [(ngModel)]="selectedSegment" (valueChange)="onFilterChange()"></app-combobox>
+      </div>
+      <div class="edit__filter-group">
+        <label class="edit__filter-label">Class</label>
+        <app-combobox [options]="classes" [(ngModel)]="selectedClass" (valueChange)="onFilterChange()"></app-combobox>
+      </div>
+      <div class="edit__filter-group">
+        <label class="edit__filter-label">Section</label>
+        <app-combobox [options]="sections" [(ngModel)]="selectedSection" (valueChange)="onFilterChange()"></app-combobox>
+      </div>
+      <div class="edit__filter-group">
+        <label class="edit__filter-label">Subject</label>
+        <app-combobox [options]="subjects" [(ngModel)]="selectedSubject" (valueChange)="onFilterChange()"></app-combobox>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="edit__tabs">
+      <button
+        *ngFor="let tab of tabs"
+        class="edit__tab"
+        [class.edit__tab--active]="activeTab === tab"
+        (click)="setTab(tab)">
+        {{ tab }}
+      </button>
+    </div>
+
+    <!-- Table -->
+    <div class="edit__table-wrap">
+      <table class="edit__table">
+        <thead>
+          <tr class="edit__thead-row">
+            <th class="edit__th">Student Name</th>
+            <th class="edit__th">Student Type</th>
+            <th class="edit__th edit__th--mark">Baseline Mark</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let student of pagedStudents; let i = index"
+            class="edit__row"
+            [class.edit__row--alt]="i % 2 !== 0">
+            <td class="edit__td">{{ student.name }}</td>
+            <td class="edit__td">
+              <span class="edit__type-badge" [class.edit__type-badge--new]="student.type === 'New'" [class.edit__type-badge--existing]="student.type === 'Existing'">
+                {{ student.type }}
+              </span>
+            </td>
+            <td class="edit__td edit__td--mark">
+              <div class="edit__mark-cell">
+                <!-- Existing students: disabled gray input -->
+                <input
+                  *ngIf="student.type === 'Existing'"
+                  class="edit__mark-input edit__mark-input--disabled"
+                  type="text"
+                  [value]="student.baselineMark"
+                  disabled />
+                <!-- New students: editable input -->
+                <input
+                  *ngIf="student.type === 'New'"
+                  class="edit__mark-input"
+                  [class.edit__mark-input--filled]="student.baselineMark"
+                  type="number"
+                  min="0"
+                  max="100"
+                  placeholder="Enter mark"
+                  [(ngModel)]="student.baselineMark" />
+                <svg
+                  *ngIf="student.type === 'New' && student.baselineMark"
+                  class="edit__check-icon"
+                  width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <circle cx="8" cy="8" r="8" fill="#50CD89"/>
+                  <path d="M4.5 8.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="pagedStudents.length === 0">
+            <td colspan="3" class="edit__empty">No students found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="edit__pagination">
+      <div class="edit__pagination-info">
+        Showing
+        <strong>{{ showingFrom }}</strong>
+        to
+        <strong>{{ showingTo }}</strong>
+        of
+        <strong>{{ filteredStudents.length }}</strong>
+      </div>
+      <div class="edit__pagination-controls">
+        <button class="edit__page-btn edit__page-btn--icon"
+                [disabled]="currentPage === 1"
+                (click)="goToPage(currentPage - 1)">
+          <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+            <path d="M7 1.5L1.5 6.5 7 11.5" stroke="#5E6278" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button
+          *ngFor="let p of pageNumbers"
+          class="edit__page-btn"
+          [class.edit__page-btn--active]="p === currentPage"
+          (click)="goToPage(p)">
+          {{ p }}
+        </button>
+        <button class="edit__page-btn edit__page-btn--icon"
+                [disabled]="currentPage === totalPages"
+                (click)="goToPage(currentPage + 1)">
+          <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+            <path d="M1 1.5L6.5 6.5 1 11.5" stroke="#5E6278" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+  <!-- Action bar -->
+  <div class="edit__action-bar">
+    <button class="edit__btn edit__btn--save" (click)="onSave()">Save</button>
+    <button class="edit__btn edit__btn--cancel" (click)="onCancel()">Cancel</button>
+  </div>
+
+</div>

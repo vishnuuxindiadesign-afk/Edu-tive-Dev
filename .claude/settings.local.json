@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__dad24f5e-4bca-482a-92b9-56a114b68850__get_design_context",
+      "Read(//mnt/c/Users/Administrator/Desktop/**)",
+      "Bash(dir \"C:\\\\Users\\\\Administrator\\\\Desktop\\\\edu-tive\")",
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell(npx @angular/cli --version 2>&1)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); node --version; npm --version)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "mcp__Claude_Preview__preview_start",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); \\(Get-Command npx\\).Source; \\(Get-Command node\\).Source)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); Get-ChildItem \"C:\\\\Users\\\\Administrator\\\\Desktop\\\\edu-tive\\\\node_modules\\\\.bin\\\\\" | Where-Object { $_.Name -match \"^ng\" } | Select-Object Name, FullName)"
+    ]
+  }
+}

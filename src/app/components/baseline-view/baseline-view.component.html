@@ -1,0 +1,124 @@
+<div class="view">
+
+  <!-- Breadcrumb -->
+  <div class="view__breadcrumb">
+    <svg width="9" height="9" viewBox="0 0 9 9" fill="none" style="margin-right:4px;">
+      <rect width="4" height="4" rx="0.5" fill="#727E98"/>
+      <rect x="5" width="4" height="4" rx="0.5" fill="#727E98"/>
+      <rect y="5" width="4" height="4" rx="0.5" fill="#727E98"/>
+      <rect x="5" y="5" width="4" height="4" rx="0.5" fill="#727E98"/>
+    </svg>
+    <span class="view__breadcrumb-link" (click)="onBack()">Dashboard</span>
+    <span class="view__breadcrumb-sep">&nbsp;/&nbsp;</span>
+    <span class="view__breadcrumb-current">Baseline Tracker</span>
+  </div>
+
+  <!-- Card -->
+  <div class="view__card">
+
+    <!-- Filters -->
+    <div class="view__filters">
+      <div class="view__filter-group">
+        <label class="view__filter-label">Segment</label>
+        <app-combobox [options]="segments" [(ngModel)]="selectedSegment" (valueChange)="onFilterChange()"></app-combobox>
+      </div>
+      <div class="view__filter-group">
+        <label class="view__filter-label">Class</label>
+        <app-combobox [options]="classes" [(ngModel)]="selectedClass" (valueChange)="onFilterChange()"></app-combobox>
+      </div>
+      <div class="view__filter-group">
+        <label class="view__filter-label">Section</label>
+        <app-combobox [options]="sections" [(ngModel)]="selectedSection" (valueChange)="onFilterChange()"></app-combobox>
+      </div>
+      <div class="view__filter-group">
+        <label class="view__filter-label">Subject</label>
+        <app-combobox [options]="subjects" [(ngModel)]="selectedSubject" (valueChange)="onFilterChange()"></app-combobox>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="view__tabs">
+      <button
+        *ngFor="let tab of tabs"
+        class="view__tab"
+        [class.view__tab--active]="activeTab === tab"
+        (click)="setTab(tab)">
+        {{ tab }}
+      </button>
+    </div>
+
+    <!-- Table -->
+    <div class="view__table-wrap">
+      <table class="view__table">
+        <thead>
+          <tr class="view__thead-row">
+            <th class="view__th">Student Name</th>
+            <th class="view__th">Student Type</th>
+            <th class="view__th view__th--mark">Baseline Mark</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let student of pagedStudents; let i = index"
+            class="view__row"
+            [class.view__row--alt]="i % 2 !== 0">
+            <td class="view__td">{{ student.name }}</td>
+            <td class="view__td">
+              <span class="view__type-badge" [class.view__type-badge--new]="student.type === 'New'" [class.view__type-badge--existing]="student.type === 'Existing'">
+                {{ student.type }}
+              </span>
+            </td>
+            <td class="view__td view__td--mark">
+              {{ student.baselineMark !== null ? student.baselineMark : '—' }}
+            </td>
+          </tr>
+          <tr *ngIf="pagedStudents.length === 0">
+            <td colspan="3" class="view__empty">No students found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="view__pagination">
+      <div class="view__pagination-info">
+        Showing
+        <strong>{{ showingFrom }}</strong>
+        to
+        <strong>{{ showingTo }}</strong>
+        of
+        <strong>{{ filteredStudents.length }}</strong>
+      </div>
+      <div class="view__pagination-controls">
+        <button class="view__page-btn view__page-btn--icon"
+                [disabled]="currentPage === 1"
+                (click)="goToPage(currentPage - 1)">
+          <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+            <path d="M7 1.5L1.5 6.5 7 11.5" stroke="#5E6278" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button
+          *ngFor="let p of pageNumbers"
+          class="view__page-btn"
+          [class.view__page-btn--active]="p === currentPage"
+          (click)="goToPage(p)">
+          {{ p }}
+        </button>
+        <button class="view__page-btn view__page-btn--icon"
+                [disabled]="currentPage === totalPages"
+                (click)="goToPage(currentPage + 1)">
+          <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+            <path d="M1 1.5L6.5 6.5 1 11.5" stroke="#5E6278" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+  <!-- Action bar -->
+  <div class="view__action-bar">
+    <button class="view__btn view__btn--back" (click)="onBack()">Back</button>
+  </div>
+
+</div>

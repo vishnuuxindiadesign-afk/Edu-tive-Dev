@@ -1,0 +1,34 @@
+<div class="combobox" [class.combobox--open]="isOpen">
+  <div class="combobox__field">
+    <input
+      class="combobox__input"
+      type="text"
+      [placeholder]="placeholder"
+      [(ngModel)]="inputText"
+      (focus)="onInputFocus()"
+      (ngModelChange)="onInputChange()"
+      (keydown)="onKeydown($event)"
+      autocomplete="off"
+    />
+    <button class="combobox__toggle" type="button" (click)="toggleDropdown()" tabindex="-1">
+      <svg
+        class="combobox__arrow"
+        [class.combobox__arrow--up]="isOpen"
+        width="10" height="6" viewBox="0 0 10 6" fill="none">
+        <path d="M1 1l4 4 4-4" stroke="#333946" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <ul class="combobox__dropdown" *ngIf="isOpen">
+    <li
+      *ngFor="let opt of filtered"
+      class="combobox__option"
+      [class.combobox__option--selected]="isSelected(opt)"
+      (mousedown)="select(opt)">
+      {{ opt }}
+    </li>
+    <li *ngIf="filtered.length === 0" class="combobox__no-result">No match</li>
+  </ul>
+</div>

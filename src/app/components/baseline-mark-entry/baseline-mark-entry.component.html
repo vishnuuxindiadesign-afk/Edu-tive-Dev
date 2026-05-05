@@ -1,0 +1,152 @@
+<div class="entry">
+
+  <!-- Breadcrumb -->
+  <div class="entry__breadcrumb">
+    <svg width="9" height="9" viewBox="0 0 9 9" fill="none" style="margin-right:4px;">
+      <rect width="4" height="4" rx="0.5" fill="#727E98"/>
+      <rect x="5" width="4" height="4" rx="0.5" fill="#727E98"/>
+      <rect y="5" width="4" height="4" rx="0.5" fill="#727E98"/>
+      <rect x="5" y="5" width="4" height="4" rx="0.5" fill="#727E98"/>
+    </svg>
+    <span class="entry__breadcrumb-link" (click)="onCancel()">Dashboard</span>
+    <span class="entry__breadcrumb-sep">&nbsp;/&nbsp;</span>
+    <span class="entry__breadcrumb-current">Baseline Tracker</span>
+  </div>
+
+  <!-- Card -->
+  <div class="entry__card">
+
+    <!-- Filters -->
+    <div class="entry__filters">
+      <div class="entry__filter-group">
+        <label class="entry__filter-label">Segment</label>
+        <app-combobox
+          [options]="segments"
+          [(ngModel)]="selectedSegment"
+          (valueChange)="onFilterChange()">
+        </app-combobox>
+      </div>
+      <div class="entry__filter-group">
+        <label class="entry__filter-label">Class</label>
+        <app-combobox
+          [options]="classes"
+          [(ngModel)]="selectedClass"
+          (valueChange)="onFilterChange()">
+        </app-combobox>
+      </div>
+      <div class="entry__filter-group">
+        <label class="entry__filter-label">Section</label>
+        <app-combobox
+          [options]="sections"
+          [(ngModel)]="selectedSection"
+          (valueChange)="onFilterChange()">
+        </app-combobox>
+      </div>
+      <div class="entry__filter-group">
+        <label class="entry__filter-label">Subject</label>
+        <app-combobox
+          [options]="subjects"
+          [(ngModel)]="selectedSubject"
+          (valueChange)="onFilterChange()">
+        </app-combobox>
+      </div>
+    </div>
+
+    <!-- Tabs: New | Existing | All -->
+    <div class="entry__tabs">
+      <button
+        *ngFor="let tab of tabs"
+        class="entry__tab"
+        [class.entry__tab--active]="activeTab === tab"
+        (click)="setTab(tab)">
+        {{ tab }}
+      </button>
+    </div>
+
+    <!-- Table -->
+    <div class="entry__table-wrap">
+      <table class="entry__table">
+        <thead>
+          <tr class="entry__thead-row">
+            <th class="entry__th">Student Name</th>
+            <th class="entry__th entry__th--mark">Baseline Mark</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let student of pagedStudents; let i = index"
+            class="entry__row"
+            [class.entry__row--alt]="i % 2 !== 0">
+            <td class="entry__td">{{ student.name }}</td>
+            <td class="entry__td entry__td--mark">
+              <input
+                class="entry__mark-input"
+                [class.entry__mark-input--filled]="student.baselineMark"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="Enter mark"
+                [(ngModel)]="student.baselineMark" />
+              <svg
+                *ngIf="student.baselineMark"
+                class="entry__check-icon"
+                width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="8" fill="#50CD89"/>
+                <path d="M4.5 8.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.5"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </td>
+          </tr>
+          <tr *ngIf="pagedStudents.length === 0">
+            <td colspan="2" class="entry__empty">No students found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="entry__pagination">
+      <div class="entry__pagination-info">
+        Showing
+        <strong>{{ showingFrom }}</strong>
+        to
+        <strong>{{ showingTo }}</strong>
+        of
+        <strong>{{ filteredStudents.length }}</strong>
+      </div>
+      <div class="entry__pagination-controls">
+        <button class="entry__page-btn entry__page-btn--icon"
+                [disabled]="currentPage === 1"
+                (click)="goToPage(currentPage - 1)">
+          <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+            <path d="M7 1.5L1.5 6.5 7 11.5" stroke="#5E6278" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button
+          *ngFor="let p of pageNumbers"
+          class="entry__page-btn"
+          [class.entry__page-btn--active]="p === currentPage"
+          (click)="goToPage(p)">
+          {{ p }}
+        </button>
+        <button class="entry__page-btn entry__page-btn--icon"
+                [disabled]="currentPage === totalPages"
+                (click)="goToPage(currentPage + 1)">
+          <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+            <path d="M1 1.5L6.5 6.5 1 11.5" stroke="#5E6278" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+  <!-- Sticky bottom action bar -->
+  <div class="entry__action-bar">
+    <button class="entry__btn entry__btn--save" (click)="onSave()">Save</button>
+    <button class="entry__btn entry__btn--cancel" (click)="onCancel()">Cancel</button>
+  </div>
+
+</div>
